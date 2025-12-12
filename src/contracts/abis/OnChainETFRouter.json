@@ -1,0 +1,112 @@
+[
+  {
+    "type": "function",
+    "name": "mintExactShares",
+    "inputs": [
+      { "name": "sharesToMint", "type": "uint256" },
+      { "name": "maxUsdcIn", "type": "uint256" },
+      { "name": "swapPaths", "type": "bytes[]" },
+      { "name": "maxUsdcPerSwap", "type": "uint256[]" },
+      { "name": "deadline", "type": "uint256" }
+    ],
+    "outputs": [
+      { "name": "usdcSpent", "type": "uint256" },
+      { "name": "usdcRefund", "type": "uint256" }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "redeemToToken",
+    "inputs": [
+      { "name": "sharesToRedeem", "type": "uint256" },
+      { "name": "tokenOut", "type": "address" },
+      { "name": "minAmountOut", "type": "uint256" },
+      { "name": "swapPaths", "type": "bytes[]" },
+      { "name": "minSwapOuts", "type": "uint256[]" },
+      { "name": "deadline", "type": "uint256" }
+    ],
+    "outputs": [{ "name": "amountOut", "type": "uint256" }],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "previewMint",
+    "inputs": [{ "name": "sharesToMint", "type": "uint256" }],
+    "outputs": [
+      { "name": "assets", "type": "address[]" },
+      { "name": "amounts", "type": "uint256[]" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "quoteMintCost",
+    "inputs": [
+      { "name": "sharesToMint", "type": "uint256" },
+      { "name": "swapPaths", "type": "bytes[]" }
+    ],
+    "outputs": [{ "name": "estimatedUsdcCost", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "quoteRedeemOutput",
+    "inputs": [
+      { "name": "sharesToRedeem", "type": "uint256" },
+      { "name": "tokenOut", "type": "address" },
+      { "name": "swapPaths", "type": "bytes[]" }
+    ],
+    "outputs": [{ "name": "estimatedOutput", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "paused",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "bool" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "vault",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "USDC",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "WETH",
+    "inputs": [],
+    "outputs": [{ "name": "", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "MintedViaRouter",
+    "inputs": [
+      { "name": "user", "type": "address", "indexed": true },
+      { "name": "receiver", "type": "address", "indexed": true },
+      { "name": "usdcSpent", "type": "uint256", "indexed": false },
+      { "name": "usdcRefund", "type": "uint256", "indexed": false },
+      { "name": "sharesOut", "type": "uint256", "indexed": false }
+    ]
+  },
+  {
+    "type": "event",
+    "name": "RedeemedViaRouter",
+    "inputs": [
+      { "name": "user", "type": "address", "indexed": true },
+      { "name": "receiver", "type": "address", "indexed": true },
+      { "name": "sharesIn", "type": "uint256", "indexed": false },
+      { "name": "amountOut", "type": "uint256", "indexed": false }
+    ]
+  }
+]

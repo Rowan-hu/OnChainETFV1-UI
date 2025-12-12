@@ -1,0 +1,51 @@
+[
+  {
+    "type": "function",
+    "name": "getPrice",
+    "inputs": [{ "name": "asset", "type": "address" }],
+    "outputs": [
+      { "name": "price", "type": "uint256" },
+      { "name": "decimals", "type": "uint8" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getPrices",
+    "inputs": [{ "name": "assets", "type": "address[]" }],
+    "outputs": [
+      { "name": "prices", "type": "uint256[]" },
+      { "name": "decimalsArray", "type": "uint8[]" }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "maxPriceAge",
+    "inputs": [],
+    "outputs": [{ "name": "maxAge", "type": "uint256" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "priceFeeds",
+    "inputs": [{ "name": "asset", "type": "address" }],
+    "outputs": [{ "name": "feed", "type": "address" }],
+    "stateMutability": "view"
+  },
+  {
+    "type": "error",
+    "name": "InvalidPrice",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "StalePrice",
+    "inputs": []
+  }
+]
